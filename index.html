@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="きろく">
+<meta name="theme-color" content="#f4f6f5">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD6ElEQVR4Xu3cPXLUMBgGYIehZ6gowwVSUFFzFuhDQ81Q0+QA3CU1VQouQEvFcAMKz+ykiLP61rb0SX6eehPF8uvX6x/l6vr24wRPeWFaWCIcCAdxmgPNQZzmQHMQpznQHMRpDjQHcZoDzUGc5kBzEKc50BzEaQ40B3GaA81BnOZAcxCnOdAcxGkONAdxmgPNQdzL+I/05+e373v80e+/ftnj1+ZxNfa/YNgpFo8NHJGRv3NUSMY0VRqliWHDUScZs5pj1TRmOOrvrfojVjBmONjEgOFodRC3Gnc/A4aDrQgHi4SDRX3cIf1996N8H/7597f8w9sK/Z1vP3/advTNpQ5HaK67c9q6tCnJe1oZOxmPpd3SjM2RdrL2M29ytgpJ1xwHTMZJtm3PFY5ss1NfqhnIFQ5SSRSOrQ6aN69eN5nircbdah7WyxKOPDOSQZLZyBKObW11EJerP2IFY4ZjmqrurSGTMU05wrFTi9bZZzuNstOchGS8Cbahec/t9LRlp1jkMXg4ZsPvxZ0M+52D9YSDRcKBcBCnOdAcxGkONAdxmgPNQZzmQHMQpzlY1PFT2bOrPDK8EtG1XsNxNhnzGqGz+bj/9VBn/324eVdnoA11eVopScbsmU/e/3qoloxpqj3cJroMB3UcNBw1O+OxVuNe5qDhoIRwsOig4Wh17dBq3MscNByU6DIcZ+9enDzzyQ8372oex5WH20SvN8F+3/04e7ejJEM189GdXsMxTUX7njW6PK1Qh3DgUpY4zYHmIE5zoDmI0xxoDuI0B5qDOM3Boo4fvG3yVJZn9BqOs8mwbmW9Lk8rJcmYWbeyRpfhoI6DhqPV+pFW417moOGghHCw6KDhaPVecatxL3PQcFCiy3CUrDmYWbeyRq83waxbqaDXcFi3UkGXpxXqEA5cyhKnOdAcxGkONAdxmgPNQZzmQHMQpzlY1PGDt7PvoJc/2edJvYbjbDKsW1mvy9NKSTJm1q2s0WU4qOOg4Wi1fqTVuJc5aDgoIRwsOmg4Wq0faTXuZQ4aDkp0GY7yu1vWrazR600w61Yq6DUc1q1U0OVphTqEA5eyxKVojvIHaceRYU5ShIOchIP03zkytGgeSWYjUXMkmZHm8sxDonCQTa5w5DloWkk1A7nC8fxbn8NLlYxpmq6ubz/mnPTyR68DyBaLWbrmOMk5X3tIu6V5m+OxIVskbSZO+ggHTeQ9rdCccLBIOBAO4jQHmoM4zYHmIE5zoDmI0xxoDuI0B5qDOM2B5iBOc6A5iNMcaA7iNAeagzjNgeYgTnOgOYjTHGgO4jQHmoM4zYHmIE5zoDmI0xxoDuI0B5qDuP/c+tj5fXNN9gAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD6ElEQVR4Xu3cPXLUMBgGYIehZ6gowwVSUFFzFuhDQ81Q0+QA3CU1VQouQEvFcAMKz+ykiLP61rb0SX6eehPF8uvX6x/l6vr24wRPeWFaWCIcCAdxmgPNQZzmQHMQpznQHMRpDjQHcZoDzUGc5kBzEKc50BzEaQ40B3GaA81BnOZAcxCnOdAcxGkONAdxmgPNQdzL+I/05+e373v80e+/ftnj1+ZxNfa/YNgpFo8NHJGRv3NUSMY0VRqliWHDUScZs5pj1TRmOOrvrfojVjBmONjEgOFodRC3Gnc/A4aDrQgHi4SDRX3cIf1996N8H/7597f8w9sK/Z1vP3/advTNpQ5HaK67c9q6tCnJe1oZOxmPpd3SjM2RdrL2M29ytgpJ1xwHTMZJtm3PFY5ss1NfqhnIFQ5SSRSOrQ6aN69eN5nircbdah7WyxKOPDOSQZLZyBKObW11EJerP2IFY4ZjmqrurSGTMU05wrFTi9bZZzuNstOchGS8Cbahec/t9LRlp1jkMXg4ZsPvxZ0M+52D9YSDRcKBcBCnOdAcxGkONAdxmgPNQZzmQHMQpzlY1PFT2bOrPDK8EtG1XsNxNhnzGqGz+bj/9VBn/324eVdnoA11eVopScbsmU/e/3qoloxpqj3cJroMB3UcNBw1O+OxVuNe5qDhoIRwsOig4Wh17dBq3MscNByU6DIcZ+9enDzzyQ8372oex5WH20SvN8F+3/04e7ejJEM189GdXsMxTUX7njW6PK1Qh3DgUpY4zYHmIE5zoDmI0xxoDuI0B5qDOM3Boo4fvG3yVJZn9BqOs8mwbmW9Lk8rJcmYWbeyRpfhoI6DhqPV+pFW417moOGghHCw6KDhaPVecatxL3PQcFCiy3CUrDmYWbeyRq83waxbqaDXcFi3UkGXpxXqEA5cyhKnOdAcxGkONAdxmgPNQZzmQHMQpzlY1PGDt7PvoJc/2edJvYbjbDKsW1mvy9NKSTJm1q2s0WU4qOOg4Wi1fqTVuJc5aDgoIRwsOmg4Wq0faTXuZQ4aDkp0GY7yu1vWrazR600w61Yq6DUc1q1U0OVphTqEA5eyxKVojvIHaceRYU5ShIOchIP03zkytGgeSWYjUXMkmZHm8sxDonCQTa5w5DloWkk1A7nC8fxbn8NLlYxpmq6ubz/mnPTyR68DyBaLWbrmOMk5X3tIu6V5m+OxIVskbSZO+ggHTeQ9rdCccLBIOBAO4jQHmoM4zYHmIE5zoDmI0xxoDuI0B5qDOM2B5iBOc6A5iNMcaA7iNAeagzjNgeYgTnOgOYjTHGgO4jQHmoM4zYHmIE5zoDmI0xxoDuI0B5qDuP/c+tj5fXNN9gAAAABJRU5ErkJggg==">
+<title>きろく</title>
+<style>
+:root{
+  --bg:#f4f6f5;--card:#fff;--ink:#1b2422;--sub:#5f6b68;--line:#e2e7e5;
+  --accent:#1f6f63;--accent-soft:#e3efec;
+  --ok:#2f7d4f;--ok-soft:#e5f2ea;--warn:#a2650c;--warn-soft:#fbf0dc;--alert:#b3362c;--alert-soft:#fbe7e4;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111615;--card:#1b2120;--ink:#e8eeec;--sub:#9aa7a3;--line:#2c3533;
+  --accent:#5fbfae;--accent-soft:#1d3531;
+  --ok:#6cc48f;--ok-soft:#1b2f23;--warn:#e2ad55;--warn-soft:#352a17;--alert:#ef7e72;--alert-soft:#3a1f1c;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-size:16px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 18px 8px}
+header h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.02em}
+header .today{color:var(--sub);font-size:13px}
+main{padding:4px 14px calc(env(safe-area-inset-bottom) + 96px)}
+.card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin:0 0 12px;border:1px solid var(--line)}
+.hero{background:var(--accent);color:#fff;border:none}
+.hero .lbl{font-size:13px;opacity:.85}
+.hero .big{font-size:26px;font-weight:700;margin:2px 0 6px}
+.hero ul{margin:6px 0 0;padding-left:1.1em;font-size:14px}
+.hero .tot{font-size:13px;opacity:.9;margin-top:6px}
+.sec{font-size:13px;color:var(--sub);margin:18px 4px 8px;font-weight:600}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .name{font-weight:600;font-size:15px;line-height:1.35}
+.item .cat{font-size:12px;color:var(--sub)}
+.badge{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-alert{background:var(--alert-soft);color:var(--alert)}.b-none{background:var(--line);color:var(--sub)}
+.b-pend{background:var(--accent-soft);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}
+.stats div{background:var(--bg);border-radius:10px;padding:7px 8px}
+.stats b{display:block;font-size:17px}
+.stats span{font-size:11px;color:var(--sub)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;border:none;border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px;cursor:pointer}
+button.pri{background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--sub);padding:10px 6px}
+button.danger{background:var(--alert-soft);color:var(--alert)}
+button.full{width:100%;padding:13px}
+.row button{flex:1;white-space:nowrap;font-size:13px;padding:10px 6px}
+.item .row button.ghost{flex:0 0 auto}
+.note{font-size:12px;color:var(--sub)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--sub);border-radius:0;padding:10px 0 8px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--accent)}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sumgrid .k{font-size:12px;color:var(--sub)}.sumgrid .v{font-size:19px;font-weight:700}
+.yearsel{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.yearsel b{font-size:18px}
+.bars{margin-top:6px}
+.bar{display:grid;grid-template-columns:34px 1fr 84px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--accent);min-width:2px}
+.bar .amt{text-align:right;font-variant-numeric:tabular-nums}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cats span{font-size:12px;background:var(--bg);border-radius:999px;padding:4px 10px}
+.mhead{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:16px 4px 6px;font-weight:600}
+.list{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.ex{display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+.ex:first-child{border-top:none}
+.ex .d{width:42px;flex:none;font-size:13px;color:var(--sub);text-align:center;line-height:1.2}
+.ex .d b{display:block;font-size:17px;color:var(--ink)}
+.ex .m{flex:1;min-width:0}
+.ex .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.ex .c{font-size:12px;color:var(--sub)}
+.ex .a{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ex .a small{display:block;font-weight:400;font-size:11px;color:var(--ok)}
+.fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 72px);z-index:9;width:56px;height:56px;border-radius:28px;
+  background:var(--accent);color:#fff;font-size:30px;line-height:1;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.empty{text-align:center;padding:28px 10px;color:var(--sub)}
+.banner{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:none;align-items:flex-end}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;
+  padding:16px 18px calc(env(safe-area-inset-bottom) + 18px)}
+.sheet h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-size:12px;color:var(--sub);margin:12px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;color:var(--sub);padding:8px 0}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:9px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.swapline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--accent-soft);font-size:14px}
+.swapline small{color:var(--sub);font-size:12px}
+.swapline.due{background:var(--alert-soft)}
+.swapline button{flex:none;background:var(--card)}
+.swl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.swl:first-of-type{border-top:none}.swl>div{flex:1;min-width:0}.swl .name{font-size:14px;font-weight:600}
+.swl button{flex:none;padding:8px 12px}
+.set .line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.set .line:first-child{border-top:none}
+.set .line input{width:80px;text-align:right}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">在庫</h1><div class="today" id="today"></div></header>
+<main id="main"></main>
+<button class="fab" id="fab" aria-label="追加">+</button>
+<nav>
+  <button data-tab="stock" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>在庫</button>
+  <button data-tab="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>治療費</button>
+  <button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>設定</button>
+</nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script>
+(function(){
+"use strict";
+var KEY="kiroku-v1";
+var DAY=86400000;
+var S=load();
+var tab="stock", year=null;
+
+function blank(){return {app:"kiroku",v:1,settings:{lead:3,buffer:7},items:[],expenses:[],lastBackup:null};}
+function load(){
+  try{var t=localStorage.getItem(KEY); if(t){var d=JSON.parse(t); if(d&&d.app==="kiroku")return norm(d);}}catch(e){}
+  return blank();
+}
+function norm(d){
+  var b=blank(); d.settings=Object.assign(b.settings,d.settings||{});
+  d.items=d.items||[]; d.expenses=d.expenses||[]; if(!("lastBackup" in d))d.lastBackup=null; return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("保存できませんでした");}}
+
+/* ---------- util ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function parse(s){if(!s)return null;var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+Math.round(n));}
+function diff(a,b){return Math.round((a-b)/DAY);}
+var WD="日月火水木金土";
+function jp(d,withYear){if(!d)return "-";return (withYear?d.getFullYear()+"年":"")+(d.getMonth()+1)+"月"+d.getDate()+"日（"+WD[d.getDay()]+"）";}
+function yen(n){return Math.round(n||0).toLocaleString("ja-JP")+"円";}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on");},1800);}
+function shortName(n){return String(n).replace(/[™®]/g,"").replace(/\s+/g," ").trim();}
+
+/* ---------- inventory math ---------- */
+function calc(it){
+  var t=today(), r={has:it.stock!=null&&it.asOf, pace:!!it.days};
+  if(!r.has)return r;
+  var as=parse(it.asOf);
+  if(r.pace){
+    r.out=addDays(as,it.stock*it.days);
+    r.left=Math.max(0,diff(r.out,t));
+    r.est=Math.max(0,Math.floor(r.left/it.days + 1e-9));
+    r.orderBy=addDays(r.out,-(S.settings.lead+S.settings.buffer));
+    r.toOrder=diff(r.orderBy,t);
+  }else{ r.est=Math.max(0,Math.round(it.stock)); }
+  return r;
+}
+function swapInfo(it){
+  if(!it.swap)return null;
+  if(!it.lastSwap)return {none:true};
+  var nx=addDays(parse(it.lastSwap),it.swap);return {next:nx,inDays:diff(nx,today())};
+}
+function swapText(w){
+  if(w.none)return "最後に交換した日が未記録です";
+  return "次の交換："+jp(w.next)+"（"+(w.inDays<0?(-w.inDays)+"日過ぎています":w.inDays===0?"今日":"あと"+w.inDays+"日")+"）";
+}
+function status(it,c){
+  if(it.pending)return {cls:"b-pend",txt:"配送待ち"};
+  if(!c.has)return {cls:"b-none",txt:"在庫未入力"};
+  if(!c.pace)return {cls:"b-none",txt:"ペース未設定"};
+  if(c.toOrder<=0)return {cls:"b-alert",txt:"発注どき"};
+  if(c.toOrder<=7)return {cls:"b-warn",txt:"もうすぐ"};
+  return {cls:"b-ok",txt:"余裕あり"};
+}
+
+/* ---------- render ---------- */
+function render(){
+  $("#today").textContent=jp(today(),true);
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab);});
+  $("#ttl").textContent={stock:"在庫",money:"治療費",set:"設定"}[tab];
+  $("#fab").style.display=tab==="set"?"none":"";
+  var m=$("#main");
+  if(tab==="stock")m.innerHTML=vStock();
+  else if(tab==="money")m.innerHTML=vMoney();
+  else m.innerHTML=vSet();
+  window.scrollTo(0,0);
+}
+
+function backupBanner(){
+  if(!S.items.length&&!S.expenses.length)return "";
+  var lb=S.lastBackup?parse(S.lastBackup):null;
+  if(lb&&diff(today(),lb)<30)return "";
+  return '<div class="banner">'+(lb?"最後のバックアップから"+diff(today(),lb)+"日たちました。":"まだバックアップがありません。")+
+    '設定タブから書き出しておくと、iPhoneの不調時も安心です。</div>';
+}
+
+function emptyState(){
+  return '<div class="card empty"><p>データがまだありません。</p>'+
+    '<p class="note">エクセルから作った取り込みファイル（.json）を読み込むか、右下の＋から追加してください。</p>'+
+    '<button class="pri" data-act="import">取り込みファイルを読み込む</button></div>';
+}
+
+function vStock(){
+  if(!S.items.length)return emptyState();
+  var rows=S.items.map(function(it){var c=calc(it);return {it:it,c:c,s:status(it,c)};});
+  var h=backupBanner();
+  // next order summary
+  var cand=rows.filter(function(x){return x.c.pace&&x.c.has&&!x.it.pending;}).sort(function(a,b){return a.c.orderBy-b.c.orderBy;});
+  if(cand.length){
+    var first=cand[0].c.orderBy, win=addDays(first,14);
+    var grp=cand.filter(function(x){return x.c.orderBy<=win;});
+    var tot=grp.reduce(function(s,x){return s+x.it.price;},0);
+    var n=cand[0].c.toOrder;
+    h+='<div class="card hero"><div class="lbl">次の発注目安</div><div class="big">'+jp(first)+'</div>'+
+      '<div class="lbl">'+(n<0?"目安日を"+(-n)+"日過ぎています":n===0?"今日が目安日です":"あと"+n+"日")+'。まとめて頼むなら</div><ul>'+
+      grp.map(function(x){return "<li>"+esc(shortName(x.it.name))+"</li>";}).join("")+
+      '</ul><div class="tot">1つずつ頼んだ場合の目安：'+yen(tot)+'</div></div>';
+  }
+  var sw=rows.map(function(x){return {it:x.it,w:swapInfo(x.it)};}).filter(function(x){return x.w&&!x.w.none&&x.w.inDays<=2;})
+    .sort(function(a,b){return a.w.inDays-b.w.inDays;});
+  if(sw.length){
+    h='<div class="card swapcard"><div class="sec" style="margin:0 0 6px">交換の予定（2日以内）</div>'+sw.map(function(x){
+      return '<div class="swl"><div><div class="name">'+esc(shortName(x.it.name))+'</div><div class="note">'+jp(x.w.next)+'</div></div>'+
+        '<span class="badge '+(x.w.inDays<=0?"b-alert":"b-warn")+'">'+(x.w.inDays<0?(-x.w.inDays)+"日過ぎ":x.w.inDays===0?"今日":"あと"+x.w.inDays+"日")+'</span>'+
+        '<button class="pri" data-act="swap" data-id="'+x.it.id+'">交換した</button></div>';}).join("")+'</div>'+h;
+  }
+  var miss=rows.filter(function(x){return !x.c.has;}).length;
+  if(miss)h+='<p class="note" style="margin:0 4px 8px">在庫数が未入力の品目が'+miss+'件あります。カードの「数え直す」から入力してください。</p>';
+  // sort: pending/alert first
+  var rank={"b-alert":0,"b-warn":1,"b-pend":2,"b-ok":3,"b-none":4};
+  rows.sort(function(a,b){return (rank[a.s.cls]-rank[b.s.cls])||((a.c.orderBy||9e15)-(b.c.orderBy||9e15));});
+  h+='<div class="sec">品目（使用ペースから在庫を自動で減らしています）</div>';
+  rows.forEach(function(x){
+    var it=x.it,c=x.c;
+    h+='<div class="card item"><div class="top"><div><div class="cat">'+esc(it.cat)+'</div><div class="name">'+esc(shortName(it.name))+'</div></div>'+
+      '<span class="badge '+x.s.cls+'">'+x.s.txt+'</span></div>';
+    if(c.has){
+      h+='<div class="stats"><div><b>'+c.est+'<small style="font-size:12px">'+esc(it.unit||"個")+'</small></b><span>未開封（推定）</span></div>'+
+        '<div><b>'+(c.pace?c.left+'<small style="font-size:12px">日</small>':"-")+'</b><span>残り</span></div>'+
+        '<div><b style="font-size:14px;line-height:1.5">'+(c.pace?(c.orderBy.getMonth()+1)+"/"+c.orderBy.getDate():"-")+'</b><span>発注目安</span></div></div>';
+      if(c.pace)h+='<div class="note">なくなる予定：'+jp(c.out)+'</div>';
+    }
+    if(it.pending)h+='<div class="note">'+jp(parse(it.pending))+'に発注済み</div>';
+    var w=swapInfo(it);
+    if(w)h+='<div class="swapline'+(!w.none&&w.inDays<=0?" due":"")+'"><span>'+swapText(w)+'<br><small>'+it.swap+'日ごとに交換</small></span>'+
+      '<button data-act="swap" data-id="'+it.id+'">交換した</button></div>';
+    h+='<div class="row">'+
+      (it.pending?'<button class="pri" data-act="arrive" data-id="'+it.id+'">届いた（+'+it.pack+'）</button>'
+                 :'<button data-act="order" data-id="'+it.id+'">発注した</button><button data-act="arrive" data-id="'+it.id+'">届いた（+'+it.pack+'）</button>')+
+      '<button data-act="count" data-id="'+it.id+'">数え直す</button>'+
+      '<button class="ghost" data-act="edit" data-id="'+it.id+'" aria-label="編集">編集</button></div></div>';
+  });
+  return h;
+}
+
+function years(){
+  var ys={};S.expenses.forEach(function(e){ys[e.date.slice(0,4)]=1;});
+  ys[String(today().getFullYear())]=1;
+  return Object.keys(ys).sort();
+}
+function vMoney(){
+  if(!S.expenses.length&&!S.items.length)return emptyState();
+  var ys=years(); if(!year||ys.indexOf(year)<0)year=ys[ys.length-1];
+  var list=S.expenses.filter(function(e){return e.date.slice(0,4)===year;}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
+  var pay=0,ref=0,byCat={},byM=[0,0,0,0,0,0,0,0,0,0,0,0];
+  list.forEach(function(e){pay+=e.amount;ref+=e.refund||0;byCat[e.cat]=(byCat[e.cat]||0)+e.amount;byM[+e.date.slice(5,7)-1]+=e.amount;});
+  var mx=Math.max.apply(null,byM)||1, i=ys.indexOf(year);
+  var h=backupBanner()+'<div class="yearsel"><button class="ghost" data-act="yr" data-v="'+(ys[i-1]||"")+'" '+(i>0?"":"disabled style=\"opacity:.3\"")+'>&lt; 前年</button>'+
+    '<b>'+year+'年</b><button class="ghost" data-act="yr" data-v="'+(ys[i+1]||"")+'" '+(i<ys.length-1?"":"disabled style=\"opacity:.3\"")+'>翌年 &gt;</button></div>';
+  h+='<div class="card"><div class="sumgrid"><div><div class="k">支払合計</div><div class="v">'+yen(pay)+'</div></div>'+
+     '<div><div class="k">保険などの入金</div><div class="v">'+yen(ref)+'</div></div>'+
+     '<div><div class="k">差し引き</div><div class="v">'+yen(pay-ref)+'</div></div>'+
+     '<div><div class="k">件数</div><div class="v">'+list.length+'件</div></div></div>'+
+     '<div class="cats">'+Object.keys(byCat).map(function(k){return '<span>'+esc(k)+' '+yen(byCat[k])+'</span>';}).join("")+'</div>'+
+     '<div class="bars">'+byM.map(function(v,k){return '<div class="bar"><span>'+(k+1)+'月</span><i style="width:'+(v/mx*100)+'%;'+(v?"":"opacity:.25")+'"></i><span class="amt">'+(v?yen(v):"")+'</span></div>';}).join("")+'</div>'+
+     '<p class="note" style="margin:8px 0 0">医療費控除などに使えるかどうかは、税務署や税理士に確認してください。</p></div>';
+  if(!list.length)h+='<div class="card empty">この年の記録はまだありません。</div>';
+  var cur="";
+  list.forEach(function(e){
+    var mo=e.date.slice(0,7);
+    if(mo!==cur){
+      if(cur)h+='</div>';
+      cur=mo;var mt=list.filter(function(x){return x.date.slice(0,7)===mo;}).reduce(function(s,x){return s+x.amount;},0);
+      h+='<div class="mhead"><span>'+(+mo.slice(5))+'月</span><span>'+yen(mt)+'</span></div><div class="list">';
+    }
+    var d=parse(e.date);
+    h+='<div class="ex" data-act="exedit" data-id="'+e.id+'"><div class="d"><b>'+d.getDate()+'</b>'+WD[d.getDay()]+'</div>'+
+       '<div class="m"><div class="p">'+esc(e.place||"（医療機関未入力）")+'</div><div class="c">'+esc(e.cat)+(e.memo?" ・ "+esc(e.memo):"")+'</div></div>'+
+       '<div class="a">'+yen(e.amount)+(e.refund?'<small>入金 '+yen(e.refund)+'</small>':"")+'</div></div>';
+  });
+  if(cur)h+='</div>';
+  return h;
+}
+
+function vSet(){
+  var lb=S.lastBackup?jp(parse(S.lastBackup),true):"まだありません";
+  return '<div class="sec">発注の目安</div><div class="card set">'+
+    '<div class="line"><div>届くまでの日数<div class="note">発注から到着まで</div></div><input type="number" inputmode="numeric" min="0" id="sLead" value="'+S.settings.lead+'"></div>'+
+    '<div class="line"><div>余裕を見る日数<div class="note">在庫切れの何日前に届けたいか</div></div><input type="number" inputmode="numeric" min="0" id="sBuf" value="'+S.settings.buffer+'"></div>'+
+    '<p class="note">発注目安日＝なくなる予定日 −（届くまでの日数＋余裕を見る日数）</p></div>'+
+    '<div class="sec">バックアップ</div><div class="card">'+
+    '<p class="note" style="margin-top:0">データはこのiPhoneの中だけに保存しています。定期的に書き出して、ファイルアプリなどに保存してください。最終バックアップ：'+lb+'</p>'+
+    '<div class="row"><button class="pri" data-act="export">バックアップを書き出す</button></div>'+
+    '<div class="row"><button data-act="import">ファイルから読み込む</button><button data-act="csv">治療費をCSVで書き出す</button></div></div>'+
+    '<div class="sec">その他</div><div class="card">'+
+    '<p class="note" style="margin-top:0">品目 '+S.items.length+'件 ・ 治療費 '+S.expenses.length+'件</p>'+
+    '<button class="danger full" data-act="wipe">すべてのデータを消す</button></div>';
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){$("#sheet").innerHTML=html;$("#ov").classList.add("on");}
+function closeSheet(){$("#ov").classList.remove("on");}
+$("#ov").addEventListener("click",function(e){if(e.target.id==="ov")closeSheet();});
+function find(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null;}
+
+function sheetCount(it){
+  var c=calc(it);
+  openSheet('<h2>在庫を数え直す</h2><p class="note">'+esc(shortName(it.name))+'</p>'+
+    '<label>未開封の数（'+esc(it.unit||"個")+'）</label><input type="number" inputmode="decimal" min="0" id="fCnt" value="'+(c.has?c.est:"")+'">'+
+    '<p class="note">今日の時点の数として記録し、ここから使用ペースで自動的に減らします。</p>'+
+    '<div class="row"><button class="ghost" data-act="close">やめる</button><button class="pri" data-act="saveCount" data-id="'+it.id+'">記録する</button></div>');
+  setTimeout(function(){$("#fCnt").focus();},50);
+}
+function sheetSwap(it){
+  var t=iso(today());
+  openSheet('<h2>交換を記録</h2><p class="note">'+esc(shortName(it.name))+'</p>'+
+    '<label>交換した日</label><input type="date" id="wDate" value="'+t+'" max="'+t+'">'+
+    '<p class="note">'+it.swap+'日ごとの交換として、次の交換日を計算します。'+(it.days===it.swap?'在庫の計算もこの日に合わせて調整します。':'')+'</p>'+
+    '<div class="row"><button class="ghost" data-act="close">やめる</button><button class="pri" data-act="saveSwap" data-id="'+it.id+'">記録する</button></div>'+
+    '<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px"><p class="note" style="margin-top:0">このアプリからは通知を出せないため、iPhoneのカレンダーに繰り返し予定として登録すると、交換日に通知が届きます。記録した後に押してください（交換の日がずれたら、登録し直してください）。</p>'+
+    '<button class="full" data-act="ics" data-id="'+it.id+'"'+(it.lastSwap?'':' disabled style="opacity:.4"')+'>カレンダーに登録する</button></div>');
+}
+function makeIcs(it){
+  var nx=addDays(parse(it.lastSwap),it.swap),d=iso(nx).replace(/-/g,""),e=iso(addDays(nx,1)).replace(/-/g,"");
+  var now=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  var name=shortName(it.name).replace(/[,;\\]/g," ");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//kiroku//JA","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:kiroku-"+it.id+"-"+d+"@local","DTSTAMP:"+now,"DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+e,
+    "RRULE:FREQ=DAILY;INTERVAL="+it.swap,"SUMMARY:交換："+name,
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:交換："+name,"TRIGGER:PT8H","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+function sheetItem(it){
+  var isNew=!it; it=it||{id:"",cat:"",name:"",code:"",pack:1,unit:"個",price:0,days:null};
+  openSheet('<h2>'+(isNew?"品目を追加":"品目を編集")+'</h2>'+
+    '<label>種類</label><input id="iCat" value="'+esc(it.cat)+'">'+
+    '<label>品名</label><input id="iName" value="'+esc(it.name)+'">'+
+    '<div class="two"><div><label>商品番号</label><input id="iCode" value="'+esc(it.code)+'"></div>'+
+    '<div><label>単価（1回の注文分・円）</label><input type="number" inputmode="numeric" id="iPrice" value="'+(it.price||"")+'"></div></div>'+
+    '<div class="two"><div><label>1回の注文で届く数</label><input type="number" inputmode="numeric" id="iPack" value="'+it.pack+'"></div>'+
+    '<div><label>数え方の単位</label><input id="iUnit" value="'+esc(it.unit||"個")+'"></div></div>'+
+    '<label>1'+esc(it.unit||"個")+'が何日もつか</label><input type="number" inputmode="decimal" id="iDays" value="'+(it.days||"")+'" placeholder="空欄＝自動計算しない">'+
+    '<p class="note">例：ストーマ袋を4日ごとに交換するなら「4」。箱単位で数える品目は1箱がもつ日数。</p>'+
+    '<label>交換の間隔（日）</label><input type="number" inputmode="numeric" id="iSwap" value="'+(it.swap||"")+'" placeholder="空欄＝交換の予定を出さない">'+
+    '<p class="note">交換するたびに「交換した」を押すと、次の交換日を表示します。</p>'+
+    '<div class="row">'+(isNew?"":'<button class="danger" data-act="delItem" data-id="'+it.id+'">削除</button>')+
+    '<button class="ghost" data-act="close">やめる</button><button class="pri" data-act="saveItem" data-id="'+it.id+'">保存</button></div>');
+}
+function sheetEx(e){
+  var isNew=!e, t=iso(today());
+  e=e||{id:"",date:t,pay:t,cat:"通院",place:lastPlace(),amount:"",refund:0,memo:""};
+  var places={};S.expenses.forEach(function(x){if(x.place)places[x.place]=1;});
+  var cats=["通院","処方","入院","その他"];
+  openSheet('<h2>'+(isNew?"治療費を追加":"治療費を編集")+'</h2>'+
+    '<div class="seg" id="eCat">'+cats.map(function(c){return '<button type="button" data-act="seg" data-v="'+c+'" class="'+(c===e.cat?"on":"")+'">'+c+'</button>';}).join("")+'</div>'+
+    '<label>医療機関・薬局</label><input id="ePlace" list="plist" value="'+esc(e.place)+'"><datalist id="plist">'+
+      Object.keys(places).map(function(p){return '<option value="'+esc(p)+'">';}).join("")+'</datalist>'+
+    '<div class="two"><div><label>受診日</label><input type="date" id="eDate" value="'+e.date+'"></div>'+
+    '<div><label>支払日</label><input type="date" id="ePay" value="'+(e.pay||"")+'"></div></div>'+
+    '<div class="two"><div><label>支払額（円）</label><input type="number" inputmode="numeric" id="eAmt" value="'+e.amount+'"></div>'+
+    '<div><label>保険などの入金（円）</label><input type="number" inputmode="numeric" id="eRef" value="'+(e.refund||"")+'"></div></div>'+
+    '<label>メモ</label><input id="eMemo" value="'+esc(e.memo)+'">'+
+    '<div class="row">'+(isNew?"":'<button class="danger" data-act="delEx" data-id="'+e.id+'">削除</button>')+
+    '<button class="ghost" data-act="close">やめる</button><button class="pri" data-act="saveEx" data-id="'+e.id+'">保存</button></div>');
+}
+function lastPlace(){var s=S.expenses.slice().sort(function(a,b){return a.date<b.date?1:-1;});return s.length?s[0].place:"";}
+function num(id){var v=$(id).value.trim();return v===""?null:Number(v);}
+
+/* ---------- backup ---------- */
+function shareOrDownload(name,text,type){
+  var blob=new Blob([text],{type:type});
+  try{
+    var f=new File([blob],name,{type:type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f]}).then(function(){S.lastBackup=iso(today());save();render();}).catch(function(){});
+      return true;
+    }
+  }catch(e){}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+  return false;
+}
+function doExport(){
+  var name="kiroku-backup-"+iso(today())+".json";
+  var shared=shareOrDownload(name,JSON.stringify(S,null,1),"application/json");
+  if(!shared){S.lastBackup=iso(today());save();render();toast("書き出しました");}
+}
+function doCsv(){
+  var head=["受診日","支払日","区分","医療機関","支払額","入金","メモ"];
+  var lines=[head].concat(S.expenses.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(e){return [e.date,e.pay,e.cat,e.place,e.amount,e.refund||0,e.memo];}));
+  var csv="﻿"+lines.map(function(r){return r.map(function(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}).join("\r\n");
+  shareOrDownload("治療費-"+iso(today())+".csv",csv,"text/csv");
+}
+$("#file").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var d=JSON.parse(rd.result);
+      if(!d||d.app!=="kiroku")throw 0;
+      if((S.items.length||S.expenses.length)&&!confirm("今のデータを、読み込むファイルの内容に置き換えます。よろしいですか？"))return;
+      S=norm(d);save();toast("読み込みました（品目"+S.items.length+"件・治療費"+S.expenses.length+"件）");render();
+    }catch(e){toast("このファイルは読み込めませんでした");}
+  };
+  rd.readAsText(f);this.value="";
+});
+
+/* ---------- actions ---------- */
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-act],[data-tab]");if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;closeSheet();render();return;}
+  var a=b.dataset.act,id=b.dataset.id,it=id?find(S.items,id):null,t=iso(today());
+  switch(a){
+  case "close":closeSheet();break;
+  case "import":$("#file").click();break;
+  case "export":doExport();break;
+  case "csv":doCsv();break;
+  case "wipe":if(confirm("すべてのデータを消します。先にバックアップを書き出しましたか？")&&confirm("本当に消しますか？元に戻せません。")){S=blank();save();render();toast("消しました");}break;
+  case "yr":if(b.dataset.v){year=b.dataset.v;render();}break;
+  case "order":it.pending=t;it.lastOrder=t;save();render();toast("発注済みにしました");break;
+  case "arrive":{
+    var c=calc(it),base;
+    if(c.has&&c.pace)base=c.left/it.days; else if(c.has)base=c.est; else base=0;
+    it.stock=Math.round((base+it.pack)*1000)/1000;it.asOf=t;it.pending=null;save();render();
+    toast("+"+it.pack+(it.unit||"個")+" 記録しました");break;}
+  case "count":sheetCount(it);break;
+  case "saveCount":{var n=num("#fCnt");if(n==null||n<0){toast("数を入力してください");return;}
+    it.stock=n;it.asOf=t;save();closeSheet();render();toast("記録しました");break;}
+  case "edit":sheetItem(it);break;
+  case "swap":sheetSwap(it);break;
+  case "saveSwap":{
+    var wd=$("#wDate").value;if(!wd){toast("日付を入力してください");return;}
+    if(it.days&&it.days===it.swap&&it.stock!=null&&it.asOf){
+      var c0=calc(it);var gap=diff(today(),parse(wd));it.stock=Math.max(0,Math.round((c0.left+gap)/it.days)-gap/it.days);it.asOf=t;
+    }
+    it.lastSwap=wd;save();sheetSwap(it);render();toast("交換を記録しました");break;}
+  case "ics":if(it.lastSwap)shareOrDownload("交換予定.ics",makeIcs(it),"text/calendar");break;
+  case "saveItem":{
+    var name=$("#iName").value.trim();if(!name){toast("品名を入力してください");return;}
+    var o=it||{id:uid("i"),stock:null,asOf:null,lastOrder:null,pending:null};
+    o.cat=$("#iCat").value.trim();o.name=name;o.code=$("#iCode").value.trim();
+    o.price=num("#iPrice")||0;o.pack=Math.max(1,num("#iPack")||1);o.unit=$("#iUnit").value.trim()||"個";
+    var dd=num("#iDays");o.days=dd&&dd>0?dd:null;
+    var sv=num("#iSwap");o.swap=sv&&sv>0?Math.round(sv):null;if(!o.swap)o.lastSwap=null;
+    if(!it)S.items.push(o);save();closeSheet();render();toast("保存しました");break;}
+  case "delItem":if(confirm("この品目を削除しますか？")){S.items=S.items.filter(function(x){return x.id!==id;});save();closeSheet();render();}break;
+  case "seg":b.parentNode.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});break;
+  case "exedit":sheetEx(find(S.expenses,id));break;
+  case "saveEx":{
+    var amt=num("#eAmt");if(amt==null||!$("#eDate").value){toast("受診日と支払額を入力してください");return;}
+    var e=id?find(S.expenses,id):{id:uid("e")};
+    e.cat=$("#eCat .on").dataset.v;e.place=$("#ePlace").value.trim();e.date=$("#eDate").value;e.pay=$("#ePay").value;
+    e.amount=amt;e.refund=num("#eRef")||0;e.memo=$("#eMemo").value.trim();
+    if(!id)S.expenses.push(e);year=e.date.slice(0,4);save();closeSheet();render();toast("保存しました");break;}
+  case "delEx":if(confirm("この記録を削除しますか？")){S.expenses=S.expenses.filter(function(x){return x.id!==id;});save();closeSheet();render();}break;
+  }
+});
+document.addEventListener("change",function(ev){
+  if(ev.target.id==="sLead"||ev.target.id==="sBuf"){
+    S.settings.lead=Math.max(0,Number($("#sLead").value)||0);S.settings.buffer=Math.max(0,Number($("#sBuf").value)||0);save();toast("保存しました");
+  }
+});
+$("#fab").addEventListener("click",function(){if(tab==="stock")sheetItem(null);else sheetEx(null);});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!$("#ov").classList.contains("on"))render();});
+render();
+})();
+</script>
+</body>
+</html>
